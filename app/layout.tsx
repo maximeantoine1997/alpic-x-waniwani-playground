@@ -4,9 +4,9 @@ import { cookies } from "next/headers";
 import { ThemeProvider } from "./theme-provider";
 
 export const metadata: Metadata = {
-  title: "Alpic Ski School | Verbier, Switzerland",
+  title: "Sommet Ski School | Chamonix, France",
   description:
-    "Book ski lessons in the Swiss Alps with certified instructors. Private and group lessons for all levels.",
+    "Book ski lessons in the French Alps with certified instructors. Private and group lessons for all levels.",
 };
 
 const noFlashScript = `(function(){try{var c=document.cookie.match(/(?:^|;\\s*)theme=([^;]+)/);var dark=c?c[1]==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(dark)document.documentElement.classList.add('dark')}catch(e){}})()`;

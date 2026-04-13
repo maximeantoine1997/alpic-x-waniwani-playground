@@ -1,43 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { FloatingChat } from "./floating-chat";
+import { InlineChat } from "./inline-chat";
 
 const LESSONS = [
   {
-    title: "First Tracks",
-    level: "Beginner",
+    title: "Private Masterclass",
+    level: "All levels",
     description:
-      "Perfect for first-timers. Learn the fundamentals of balance, stopping, and turning on gentle slopes.",
-    duration: "2 hours",
-    price: "CHF 95",
-  },
-  {
-    title: "Mountain Explorer",
-    level: "Intermediate",
-    description:
-      "Refine your parallel turns and tackle blue runs with confidence. Small group format.",
+      "1-on-1 coaching, fully tailored to your goals. Dedicated senior instructor, video review of your runs, and flexible meeting point.",
     duration: "3 hours",
-    price: "CHF 140",
+    price: "€320",
   },
   {
-    title: "Peak Performance",
-    level: "Advanced",
+    title: "Small Group Workshop",
+    level: "Grouped by level",
     description:
-      "Master moguls, steeps, and off-piste terrain with our expert instructors.",
-    duration: "Full day",
-    price: "CHF 280",
+      "Max 4 skiers per group. Technique drills and guided runs with après-ski hot chocolate included.",
+    duration: "2.5 hours",
+    price: "€145",
+  },
+  {
+    title: "Family Adventure",
+    level: "Mixed ability",
+    description:
+      "Kids and parents, one crew. Photo stop at the panoramic lookout and kid-sized lunch included.",
+    duration: "3.5 hours",
+    price: "€280",
   },
 ];
 
 export function SkiLandingPage() {
-  const [chatOpen, setChatOpen] = useState(false);
-
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <svg
               width="28"
@@ -65,7 +62,7 @@ export function SkiLandingPage() {
                 strokeLinecap="round"
               />
             </svg>
-            <span className="text-lg font-bold tracking-tight">Alpic</span>
+            <span className="text-lg font-bold tracking-tight">Sommet</span>
           </div>
           <div className="hidden sm:flex items-center gap-8 text-sm text-gray-600">
             <a href="#lessons" className="hover:text-gray-900 transition-colors">
@@ -74,67 +71,39 @@ export function SkiLandingPage() {
             <a href="#about" className="hover:text-gray-900 transition-colors">
               About
             </a>
-            <button
-              onClick={() => setChatOpen(true)}
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
-            >
-              Book Now
-            </button>
           </div>
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* Hero with Chat */}
       <section className="relative pt-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-sky-50" />
         <div className="absolute inset-0 opacity-[0.03]" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }} />
-        <div className="relative max-w-6xl mx-auto px-6 py-24 sm:py-32 lg:py-40">
-          <div className="max-w-2xl">
+        <div className="relative max-w-7xl mx-auto px-6 py-16 sm:py-20 lg:py-24">
+          {/* Title */}
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium mb-6">
               <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
               2025/26 Season Now Open
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
               Ski lessons in the{" "}
-              <span className="text-blue-600">Swiss Alps</span>
+              <span className="text-blue-600">French Alps</span>
             </h1>
-            <p className="mt-6 text-lg text-gray-500 leading-relaxed max-w-lg">
+            <p className="mt-6 text-lg text-gray-500 leading-relaxed mx-auto max-w-lg">
               From first-timers to experts, our certified instructors will help
               you make the most of the mountains. Private and group lessons
-              available daily.
+              available daily in Chamonix.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                onClick={() => setChatOpen(true)}
-                className="bg-blue-600 text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20"
-              >
-                Book a Lesson
-              </button>
-              <a
-                href="#lessons"
-                className="bg-white text-gray-700 px-6 py-3 rounded-xl text-sm font-medium hover:bg-gray-50 transition-colors border border-gray-200"
-              >
-                View Programs
-              </a>
-            </div>
           </div>
 
-          {/* Stats */}
-          <div className="mt-16 grid grid-cols-3 gap-8 max-w-md">
-            {[
-              { value: "15+", label: "Certified instructors" },
-              { value: "4.9", label: "Average rating" },
-              { value: "2k+", label: "Lessons this season" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl font-bold text-gray-900">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
-              </div>
-            ))}
+          {/* Chat Card */}
+          <div className="max-w-3xl mx-auto">
+            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-xl shadow-blue-600/5 bg-white h-[560px]">
+              <InlineChat />
+            </div>
           </div>
         </div>
 
@@ -156,13 +125,13 @@ export function SkiLandingPage() {
 
       {/* Lessons */}
       <section id="lessons" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-md mb-12">
             <h2 className="text-3xl font-bold tracking-tight">
               Lesson Programs
             </h2>
             <p className="mt-3 text-gray-500">
-              Choose the program that fits your level. All lessons include
+              Choose the program that fits your group. All lessons include
               equipment tips and slope safety briefing.
             </p>
           </div>
@@ -184,16 +153,10 @@ export function SkiLandingPage() {
                 <p className="text-sm text-gray-500 leading-relaxed mb-4">
                   {lesson.description}
                 </p>
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                <div className="pt-4 border-t border-gray-100">
                   <span className="text-xs text-gray-400">
                     {lesson.duration}
                   </span>
-                  <button
-                    onClick={() => setChatOpen(true)}
-                    className="text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors"
-                  >
-                    Book this lesson &rarr;
-                  </button>
                 </div>
               </div>
             ))}
@@ -203,15 +166,15 @@ export function SkiLandingPage() {
 
       {/* About */}
       <section id="about" className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-3xl font-bold tracking-tight">
-              Why learn with Alpic?
+              Why learn with Sommet?
             </h2>
             <p className="mt-4 text-gray-500 leading-relaxed">
-              Based in Verbier, we&apos;ve been teaching skiing for over 20 years.
-              Our instructors hold Swiss Snowsports certifications and speak
-              English, French, and German.
+              Based in Chamonix, we&apos;ve been teaching skiing for over 20 years.
+              Our instructors hold French national certifications and speak
+              English and French.
             </p>
           </div>
           <div className="mt-12 grid sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
@@ -225,7 +188,7 @@ export function SkiLandingPage() {
                   />
                 ),
                 title: "Small Groups",
-                description: "Max 6 students per group for personalized attention",
+                description: "Max 4 skiers per group for personalized attention",
               },
               {
                 icon: (
@@ -237,7 +200,7 @@ export function SkiLandingPage() {
                 ),
                 title: "Certified Pros",
                 description:
-                  "All instructors are Swiss Snowsports certified",
+                  "All instructors are nationally certified",
               },
               {
                 icon: (
@@ -274,11 +237,11 @@ export function SkiLandingPage() {
 
       {/* Footer */}
       <footer className="py-8 bg-white border-t border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm text-gray-400">
-            <span className="font-semibold text-gray-600">Alpic</span>
+            <span className="font-semibold text-gray-600">Sommet</span>
             <span>&middot;</span>
-            <span>Ski School &mdash; Verbier, Switzerland</span>
+            <span>Ski School &mdash; Chamonix, France</span>
           </div>
           <div className="text-xs text-gray-400">
             Powered by{" "}
@@ -286,9 +249,6 @@ export function SkiLandingPage() {
           </div>
         </div>
       </footer>
-
-      {/* Floating Chat */}
-      <FloatingChat open={chatOpen} onToggle={() => setChatOpen((o) => !o)} />
     </div>
   );
 }
