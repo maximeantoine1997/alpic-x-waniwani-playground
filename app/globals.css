@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../node_modules/@waniwani/sdk/dist/chat/styles.css";
+
+@custom-variant dark (&:is(.dark *));
+
+html,
+body {
+  background-color: #fff;
+  scroll-behavior: smooth;
+}
+
+html.dark,
+html.dark body {
+  background-color: #212121;
+}
